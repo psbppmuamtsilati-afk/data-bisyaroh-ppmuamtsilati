@@ -1,0 +1,2263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Sistem Rekapan Bisyaroh Asatidz Bulanan - PP. Miftahul Ulum Amtsilati</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #0a3622;
+      --primary-light: #e8f5ee;
+      --accent: #d4a017;
+      --accent-soft: #fff8e6;
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dbe3de;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --info: #0284c7;
+      --success: #15803d;
+      --wa: #16a34a;
+      --shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Sembunyikan elemen bawaan template Blogger agar tampil full-app */
+    .post-title, .entry-title, .post-header, .post-footer, .blog-pager, #comments {
+      display: none !important;
+    }
+
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* HEADER UTAMA LEMBAGA & DUA LOGO */
+    .main-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo-frame {
+      width: 64px;
+      height: 64px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--accent);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-text {
+      flex: 1;
+      text-align: center;
+    }
+
+    .header-text .app-badge {
+      display: inline-block;
+      background: rgba(212, 160, 23, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .header-text h1 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-bottom: 2px;
+    }
+
+    .header-text p {
+      font-size: 13px;
+      color: #d1fae5;
+    }
+
+    .user-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .user-pill span {
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    /* CARD & BUTTONS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #1e293b;
+    }
+    .btn-accent:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #ffffff;
+    }
+    .btn-wa:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    /* LOGIN VIEW */
+    .login-wrapper {
+      max-width: 480px;
+      margin: 24px auto;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .role-tab {
+      padding: 10px 8px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.15s;
+    }
+
+    .role-tab.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.12);
+    }
+
+    /* TOOLBAR & STATS */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--primary-light);
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 16px;
+      border: 1px solid #cce3d6;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+
+    .stat-box .stat-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-box .stat-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 3px;
+    }
+
+    /* SUB-TABS */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-tab {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* PERBAIKAN TABEL: ANTI TERPOTONG & INPUT LEBAR */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    table.data-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #eef2f6;
+      vertical-align: middle;
+    }
+
+    table.data-table tr:hover {
+      background: #f8fafc;
+    }
+
+    .col-nowrap {
+      white-space: nowrap !important;
+    }
+
+    .input-hadir {
+      min-width: 78px !important;
+      width: 82px !important;
+      padding: 6px 8px;
+      text-align: center;
+      font-weight: 700;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13.5px;
+    }
+
+    .input-nominal {
+      min-width: 105px !important;
+      width: 112px !important;
+      padding: 6px 8px;
+      text-align: right;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .input-wa-inline {
+      min-width: 132px !important;
+      width: 140px !important;
+      padding: 6px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 12.5px;
+    }
+
+    .input-note-inline {
+      min-width: 150px !important;
+      padding: 6px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 12.5px;
+    }
+
+    /* BADGE STATUS */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-belum {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .badge-proses {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .badge-sudah {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    /* SLIP / TANDA TRANSFER RESMI */
+    .slip-paper {
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 22px;
+      max-width: 720px;
+      margin: 0 auto;
+      color: #0f172a;
+    }
+
+    .slip-kop {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 3px double var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .slip-kop-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .slip-kop-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .slip-kop-center h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.4px;
+    }
+
+    .slip-kop-center p {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .slip-doc-title {
+      text-align: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+      border: 1px solid #b7dec8;
+    }
+
+    .slip-meta-table, .slip-calc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .slip-meta-table td {
+      padding: 4px 6px;
+      vertical-align: top;
+    }
+
+    .slip-calc-table th, .slip-calc-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+    }
+
+    .slip-calc-table th {
+      background: #f1f5f9;
+      text-align: left;
+    }
+
+    .slip-total-row td {
+      background: var(--primary-light);
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--primary-dark);
+    }
+
+    .slip-footer-sign {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 18px;
+      gap: 16px;
+      font-size: 12.5px;
+    }
+
+    .bukti-preview-box {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .bukti-preview-box img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* TOAST & LOADER */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      z-index: 10000;
+      display: none;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 768px) {
+      .main-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .user-pill {
+        align-items: center;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* PRINT STYLESHEET KHUSUS TANDA TRANSFER */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printAreaWrapper, #printAreaWrapper * {
+        visibility: visible !important;
+      }
+      #printAreaWrapper {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  
+    /* TATA LETAK MENU KIRI */
+    body{padding:0}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:256px;background:var(--primary-dark);color:#fff;display:none;flex-direction:column;padding:22px 0 16px 16px;overflow-y:auto;z-index:50}
+    .side-brand{padding-right:16px;margin-bottom:22px}
+    .side-brand .brand-logos{margin-bottom:12px}
+    .logo-frame{width:52px;height:52px;border-radius:50%}
+    .side-brand h1{font-size:15px;line-height:1.35}
+    .side-brand p{font-size:11.5px;color:#a7d3bd;margin-top:4px}
+    .menu{display:flex;flex-direction:column;gap:4px;flex:1}
+    .menu button{text-align:left;background:none;border:0;color:#d7ebe0;font-size:13.5px;font-weight:600;padding:12px 16px;border-radius:12px 0 0 12px;cursor:pointer}
+    .menu button:hover{background:rgba(255,255,255,.08)}
+    .menu button.active{background:var(--bg);color:var(--primary-dark);box-shadow:inset 4px 0 0 var(--accent)}
+    .menu [data-for]{display:none}
+    body[data-role=PENDIDIKAN] .menu [data-for=PENDIDIKAN],body[data-role=BENDAHARA] .menu [data-for=BENDAHARA],body[data-role=ASATIDZ] .menu [data-for=ASATIDZ]{display:block}
+    .user-pill{align-items:stretch;padding:14px 16px 0 0;border-top:1px solid rgba(255,255,255,.15)}
+    .user-pill span{display:block}
+    .topbar{display:none;align-items:center;gap:12px;background:var(--primary-dark);color:#fff;padding:12px 16px;font-weight:700;font-size:14px}
+    .topbar button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer}
+    body[data-role] .sidebar{display:flex}
+    body[data-role] .app-shell{margin:0 0 0 256px;max-width:none;padding:24px}
+    .page-title{font-size:22px;font-weight:800;color:var(--primary-dark);margin-bottom:16px}
+    body:not([data-role]) .page-title{text-align:center;margin-top:8vh}
+    .search{max-width:280px;margin-bottom:12px}
+    @media (max-width:860px){
+      body[data-role] .topbar{display:flex}
+      body[data-role] .sidebar{transform:translateX(-100%);transition:transform .2s}
+      body[data-role].menu-open .sidebar{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+      body[data-role] .app-shell{margin:0;padding:14px}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media print{.sidebar,.topbar{display:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><button type="button" onclick="document.body.classList.toggle('menu-open')">Menu</button><span>Bisyaroh Asatidz</span></div>
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="brand-logos">
+        <div class="logo-frame"><img alt="Logo Pondok" id="hdrLogoPondok" /></div>
+        <div class="logo-frame"><img alt="Logo Amtsilati" id="hdrLogoAmtsilati" /></div>
+      </div>
+      <h1 id="hdrNamaLembaga">PP. MIFTAHUL ULUM AMTSILATI</h1>
+      <p id="hdrSubjudul"></p>
+    </div>
+    <nav class="menu" onclick="document.body.classList.remove('menu-open')">
+      <button data-for="PENDIDIKAN" class="active" id="tabPendRekap" onclick="switchPendSubTab('rekap')" type="button">Kehadiran &amp; WhatsApp</button>
+      <button data-for="PENDIDIKAN" id="tabPendMaster" onclick="switchPendSubTab('master')" type="button">Data Asatidz</button>
+      <button data-for="PENDIDIKAN" id="tabPendConfig" onclick="switchPendSubTab('config')" type="button">Identitas Lembaga</button>
+      <button data-for="BENDAHARA" class="active" type="button">Transfer Bisyaroh</button>
+      <button data-for="ASATIDZ" class="active" type="button">Slip Bisyaroh Saya</button>
+      <button type="button" onclick="gantiPin()">Ganti PIN</button>
+    </nav>
+    <div class="user-pill" id="userSessionBox">
+      <span id="sessionUserLabel">Belum Login</span>
+      <button class="btn btn-accent btn-sm hidden" id="btnLogout" onclick="logoutApp()" type="button">Keluar</button>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <h2 class="page-title" id="pageTitle">Bisyaroh Asatidz Amtsilati</h2>
+
+    <!-- VIEW 1: LOGIN TERPISAH 3 PERAN -->
+    <section class="login-wrapper" id="viewLogin">
+      <div class="card">
+        <div class="card-title">
+          <span>Masuk Sistem Bisyaroh</span>
+          <span style="color: var(--muted); font-size: 12px;">Tarif Standar: Rp25.000 / Hadir</span>
+        </div>
+
+        <div class="role-tabs">
+          <div class="role-tab active" data-role="PENDIDIKAN" onclick="selectLoginRole('PENDIDIKAN')">
+            Petugas Pendidikan
+          </div>
+          <div class="role-tab" data-role="BENDAHARA" onclick="selectLoginRole('BENDAHARA')">
+            Petugas Bendahara
+          </div>
+          <div class="role-tab" data-role="ASATIDZ" onclick="selectLoginRole('ASATIDZ')">
+            Portal Asatidz
+          </div>
+        </div>
+
+        <form onsubmit="handleLoginSubmit(event)">
+          <div class="form-group">
+            <label for="loginUserId">ID Pengguna / NIP Asatidz</label>
+            <input class="form-control" id="loginUserId" placeholder="Contoh: ADM-PEND, ADM-BEND, atau AST-001" required="" type="text" />
+          </div>
+          <div class="form-group">
+            <label for="loginPin">PIN Akses</label>
+            <input class="form-control" id="loginPin" placeholder="Masukkan PIN rahasia Anda" required="" type="password" />
+          </div>
+          <button class="btn btn-primary" id="btnLoginSubmit" style="width: 100%;" type="submit">
+            Masuk sebagai Petugas Pendidikan
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PORTAL PETUGAS PENDIDIKAN -->
+    <section class="hidden" id="viewPendidikan">
+      <!-- SUBTAB PENDIDIKAN 1: INPUT KEHADIRAN BULANAN -->
+      <div class="card" id="panelPendRekap">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <label for="pendPeriode" style="font-size: 13px; font-weight: 700;">Periode Bulan:</label>
+            <input class="form-control" id="pendPeriode" onchange="loadPendidikanRekap()" style="width: auto;" type="month" />
+            <button class="btn btn-outline btn-sm" onclick="loadPendidikanRekap()" type="button">Muat Ulang</button>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-primary" id="btnSaveKehadiran" onclick="saveKehadiranBatch()" type="button">
+              Simpan Semua Kehadiran Periode Ini
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="pendStatsGrid"></div>
+
+        <input class="form-control search" type="search" placeholder="Cari nama..." aria-label="Cari nama" oninput="cari('tbodyPendRekap', this.value)" />
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-nowrap">No</th>
+                <th class="col-nowrap">ID Asatidz</th>
+                <th>Nama Lengkap &amp; Jenjang</th>
+                <th class="col-nowrap">No. WhatsApp</th>
+                <th class="col-nowrap">Jml Hadir</th>
+                <th class="col-nowrap">Bisyaroh Pokok (@Rp25.000)</th>
+                <th>Catatan Kehadiran</th>
+                <th class="col-nowrap">Status Bendahara</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPendRekap"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBTAB PENDIDIKAN 2: MASTER DATA ASATIDZ -->
+      <div class="card hidden" id="panelPendMaster">
+        <div class="card-title">
+          <span>Master Data Asatidz &amp; Pengelola</span>
+          <button class="btn btn-primary btn-sm" onclick="openUserModal(null)" type="button">
+            + Tambah Asatidz / Akun Baru
+          </button>
+        </div>
+
+        <input class="form-control search" type="search" placeholder="Cari nama..." aria-label="Cari nama" oninput="cari('tbodyPendUsers', this.value)" />
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-nowrap">ID / NIP</th>
+                <th>Nama Lengkap</th>
+                <th class="col-nowrap">Peran</th>
+                <th>Jabatan / Jenjang</th>
+                <th class="col-nowrap">Bank / E-Wallet</th>
+                <th class="col-nowrap">No. Rekening</th>
+                <th class="col-nowrap">No. WhatsApp</th>
+                <th class="col-nowrap">Status</th>
+                <th class="col-nowrap">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPendUsers"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SUBTAB PENDIDIKAN 3: PENGATURAN LOGO & LEMBAGA -->
+      <div class="card hidden" id="panelPendConfig">
+        <div class="card-title">
+          <span>Pengaturan Identitas Lembaga, Logo Pondok &amp; Logo Amtsilati</span>
+        </div>
+        <form onsubmit="saveSystemConfig(event, 'pend')">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Nama Lembaga</label>
+              <input class="form-control" id="cfgNamaLembaga" required="" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Subjudul Lembaga</label>
+              <input class="form-control" id="cfgSubjudul" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Alamat Lembaga</label>
+              <input class="form-control" id="cfgAlamat" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Kota Pengesahan Slip</label>
+              <input class="form-control" id="cfgKotaTtd" type="text" />
+            </div>
+            <div class="form-group">
+              <label>URL Gambar Logo Pondok (Kosongkan untuk pakai logo cadangan)</label>
+              <input class="form-control" id="cfgLogoPondok" placeholder="https://.../logo-pondok.png" type="url" />
+            </div>
+            <div class="form-group">
+              <label>URL Gambar Logo Amtsilati (Kosongkan untuk pakai logo cadangan)</label>
+              <input class="form-control" id="cfgLogoAmtsilati" placeholder="https://.../logo-amtsilati.png" type="url" />
+            </div>
+            <div class="form-group">
+              <label>Nama Pejabat Penandatangan (Bendahara)</label>
+              <input class="form-control" id="cfgNamaBendahara" type="text" />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Simpan Pengaturan Lembaga &amp; Logo</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: PORTAL PETUGAS BENDAHARA -->
+    <section class="hidden" id="viewBendahara">
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <label for="bendPeriode" style="font-size: 13px; font-weight: 700;">Periode Bulan:</label>
+            <input class="form-control" id="bendPeriode" onchange="loadBendaharaRekap()" style="width: auto;" type="month" />
+            <button class="btn btn-outline btn-sm" onclick="loadBendaharaRekap()" type="button">Muat Ulang</button>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-primary" id="btnSaveBendBatch" onclick="saveTransferBatch()" type="button">
+              Simpan Perubahan Tabel Bendahara
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="bendStatsGrid"></div>
+
+        <input class="form-control search" type="search" placeholder="Cari nama..." aria-label="Cari nama" oninput="cari('tbodyBendRekap', this.value)" />
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th class="col-nowrap">ID</th>
+                <th>Nama Asatidz &amp; Rekening</th>
+                
+                <th class="col-nowrap">Hadir</th>
+                <th class="col-nowrap">Bisyaroh Pokok</th>
+                <th class="col-nowrap">Tunjangan (Rp)</th>
+                <th class="col-nowrap">Potongan (Rp)</th>
+                <th class="col-nowrap">Total Diterima</th>
+                <th class="col-nowrap">Status Transfer</th>
+                <th class="col-nowrap">Aksi &amp; Konfirmasi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyBendRekap"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PORTAL ASATIDZ -->
+    <section class="hidden" id="viewAsatidz">
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <label for="asatidzPeriode" style="font-size: 13px; font-weight: 700;">Pilih Periode Bulan:</label>
+            <input class="form-control" id="asatidzPeriode" onchange="loadAsatidzSlip()" style="width: auto;" type="month" />
+            <button class="btn btn-outline btn-sm" onclick="loadAsatidzSlip()" type="button">Cek Rekap</button>
+          </div>
+          <div class="toolbar-right" id="asatidzActionButtons"></div>
+        </div>
+
+        <div id="asatidzSlipContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL TAMBAH/EDIT USER (PETUGAS PENDIDIKAN) -->
+  <div class="modal-backdrop" id="modalUser">
+    <div class="modal-card">
+      <div class="card-title">
+        <span id="modalUserTitle">Tambah / Edit Data Pengguna</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalUser')" type="button">Tutup</button>
+      </div>
+      <form onsubmit="submitUserForm(event)">
+        <div class="grid-2">
+          <div class="form-group">
+            <label>ID Pengguna / NIP (Unik)</label>
+            <input class="form-control" id="usrId" placeholder="Contoh: UST-003" required="" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Peran / Hak Akses</label>
+            <select class="form-control" id="usrRole">
+              <option value="ASATIDZ">ASATIDZ</option>
+              <option value="PENDIDIKAN">PENDIDIKAN</option>
+              <option value="BENDAHARA">BENDAHARA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Nama Lengkap (Beserta Gelar)</label>
+            <input class="form-control" id="usrNama" required="" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Jabatan / Pengajar Jenjang</label>
+            <input class="form-control" id="usrJabatan" placeholder="Contoh: Pengajar MTs / Amtsilati" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Bank / E-Wallet</label>
+            <input class="form-control" id="usrBank" placeholder="Contoh: BRI / BSI / DANA" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Nomor Rekening / E-Wallet</label>
+            <input class="form-control" id="usrRek" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Nomor WhatsApp Aktif (08... atau 628...)</label>
+            <input class="form-control" id="usrWa" placeholder="Contoh: 081234567890" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Status Keaktifan</label>
+            <select class="form-control" id="usrStatus">
+              <option value="AKTIF">AKTIF</option>
+              <option value="NONAKTIF">NONAKTIF</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>PIN Login (Kosongkan jika tidak mengubah PIN lama)</label>
+            <input class="form-control" id="usrPin" placeholder="Default user baru: 112233" type="text" />
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px;">
+          <button class="btn btn-outline" onclick="closeModal('modalUser')" type="button">Batal</button>
+          <button class="btn btn-primary" type="submit">Simpan Data Pengguna</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PROSES TRANSFER & UPLOAD BUKTI (BENDAHARA) -->
+  <div class="modal-backdrop" id="modalTransfer">
+    <div class="modal-card">
+      <div class="card-title">
+        <span id="modalTfTitle">Proses Transfer &amp; Bukti Pembayaran</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('modalTransfer')" type="button">Tutup</button>
+      </div>
+      <form onsubmit="submitSingleTransfer(event)">
+        <input id="tfUserId" type="hidden" />
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Nama Asatidz</label>
+            <input class="form-control" id="tfNama" readonly="" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Bisyaroh Pokok (Kehadiran × Rp25.000)</label>
+            <input class="form-control" id="tfPokokDisplay" readonly="" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Tunjangan Tambahan (Rp)</label>
+            <input class="form-control" id="tfTunjangan" min="0" oninput="recalcModalTransfer()" type="number" />
+          </div>
+          <div class="form-group">
+            <label>Potongan (Rp)</label>
+            <input class="form-control" id="tfPotongan" min="0" oninput="recalcModalTransfer()" type="number" />
+          </div>
+          <div class="form-group">
+            <label>Total Bisyaroh Diterima</label>
+            <input class="form-control" id="tfTotalDisplay" readonly="" style="color: var(--primary); font-weight: 800;" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Status Pembayaran</label>
+            <select class="form-control" id="tfStatus">
+              <option value="Belum Ditransfer">Belum Ditransfer</option>
+              <option value="Proses">Proses</option>
+              <option value="Sudah Ditransfer">Sudah Ditransfer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tanggal Transfer</label>
+            <input class="form-control" id="tfTanggal" type="date" />
+          </div>
+          <input id="tfNoWa" type="hidden" />
+          <div class="form-group">
+            <label>Bank / Rekening Tujuan Transfer</label>
+            <input class="form-control" id="tfTujuan" placeholder="BRI - 012301000456501" type="text" />
+          </div>
+          <div class="form-group">
+            <label>Nomor Referensi / Keterangan Transaksi</label>
+            <input class="form-control" id="tfReferensi" placeholder="Contoh: REF-20261215-001" type="text" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Catatan Bendahara (Opsional)</label>
+          <input class="form-control" id="tfCatatan" placeholder="Catatan tambahan pada slip" type="text" />
+        </div>
+
+        <div class="form-group" style="background: #f8fafc; border-radius: 9px; border: 1px solid var(--border); padding: 12px;">
+          <label>Unggah Foto Bukti Transfer ke Google Drive (JPG/PNG)</label>
+          <div style="align-items: center; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px;">
+            <input accept="image/*" class="form-control" id="tfFileBukti" style="flex: 1;" type="file" />
+            <button class="btn btn-accent btn-sm" id="btnUploadBukti" onclick="uploadBuktiFile()" type="button">
+              Unggah Foto Bukti
+            </button>
+          </div>
+          <div class="bukti-preview-box hidden" id="tfBuktiPreview"></div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-top: 14px;">
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="btn btn-outline btn-sm" onclick="previewSlipFromModal()" type="button">Lihat &amp; Cetak Slip</button>
+          </div>
+          <button class="btn btn-primary" id="btnSaveSingleTf" type="submit">Simpan Detail Transfer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PRATINJAU SLIP / TANDA TRANSFER (UNTUK CETAK & UNDUH JPG) -->
+  <div class="modal-backdrop" id="modalSlipPreview">
+    <div class="modal-card" style="max-width: 780px;">
+      <div class="card-title no-print">
+        <span>Tanda Transfer Bisyaroh Resmi</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <button class="btn btn-primary btn-sm" onclick="window.print()" type="button">Cetak / Save PDF</button>
+          <button class="btn btn-accent btn-sm" id="btnDownloadJpgModal" onclick="downloadSlipAsJpg()" type="button">Unduh JPG (.jpg)</button>
+          <button class="btn btn-outline btn-sm" onclick="closeModal('modalSlipPreview')" type="button">Tutup</button>
+        </div>
+      </div>
+      <div id="printAreaWrapper">
+        <div id="modalSlipBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * KONFIGURASI FRONT-END & LOGO CADANGAN (SVG DATA URI AMAN UNTUK CANVAS JPG)
+     * ============================================================================
+     */
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxha0ekDpnfC__6y7cVNVgltRr6ncV0iUs1UTwqv0hpefxgVVbTTDhjo2brltMMET_uyA/exec';
+    const TARIF_BAKU = 25000;
+
+    // SVG Cadangan Logo Pondok (Simbol Kubah & Kitab Hijau-Emas)
+    const FALLBACK_LOGO_PONDOK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+      '<rect width="120" height="120" rx="22" fill="#0f5132"/>' +
+      '<circle cx="60" cy="60" r="50" fill="none" stroke="#d4a017" stroke-width="4"/>' +
+      '<path d="M60 22 C42 36, 36 48, 36 60 L84 60 C84 48, 78 36, 60 22 Z" fill="#d4a017"/>' +
+      '<rect x="34" y="64" width="52" height="24" rx="4" fill="#ffffff"/>' +
+      '<line x1="60" y1="64" x2="60" y2="88" stroke="#0f5132" stroke-width="3"/>' +
+      '<text x="60" y="103" font-family="Arial" font-size="10" font-weight="bold" fill="#fde68a" text-anchor="middle">PONDOK MUA</text>' +
+      '</svg>'
+    );
+
+    // SVG Cadangan Logo Amtsilati (Simbol Bintang Segi Delapan & Pena)
+    const FALLBACK_LOGO_AMTSILATI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+      '<rect width="120" height="120" rx="22" fill="#ffffff"/>' +
+      '<rect x="6" y="6" width="108" height="108" rx="18" fill="none" stroke="#0f5132" stroke-width="4"/>' +
+      '<polygon points="60,18 72,42 98,42 78,58 86,84 60,68 34,84 42,58 22,42 48,42" fill="#0f5132" stroke="#d4a017" stroke-width="3"/>' +
+      '<text x="60" y="103" font-family="Arial" font-size="11" font-weight="bold" fill="#0f5132" text-anchor="middle">AMTSILATI</text>' +
+      '</svg>'
+    );
+
+    // State Global Aplikasi
+    let APP_STATE = {
+      selectedRole: 'PENDIDIKAN',
+      auth: null,      // { user_id, pin }
+      user: null,      // profil user aktif
+      config: {
+        nama_lembaga: 'PP. MIFTAHUL ULUM AMTSILATI',
+        subjudul_lembaga: 'Sistem Rekapan Kehadiran & Bisyaroh Asatidz Bulanan',
+        alamat_lembaga: 'Jabung, Malang, Jawa Timur',
+        tarif_per_hadir: '25000',
+        logo_pondok_url: '',
+        logo_amtsilati_url: '',
+        kota_ttd: 'Jabung',
+        nama_bendahara: 'Bendahara PP. Miftahul Ulum Amtsilati'
+      },
+      rekapItems: [],
+      masterUsers: [],
+      activeSlipData: null,
+      modalPokok: 0
+    };
+
+    /* ============================================================================
+     * INISIALISASI HALAMAN & LOGO
+     * ============================================================================ */
+    window.addEventListener('DOMContentLoaded', function() {
+      const now = new Date();
+      const ym = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2);
+      document.getElementById('pendPeriode').value = ym;
+      document.getElementById('bendPeriode').value = ym;
+      document.getElementById('asatidzPeriode').value = ym;
+
+      applyBrandingToUI();
+      fetchPublicConfig();
+    });
+
+    function getLogoPondokSrc() {
+      const url = (APP_STATE.config.logo_pondok_url || '').trim();
+      return url ? url : FALLBACK_LOGO_PONDOK;
+    }
+
+    function getLogoAmtsilatiSrc() {
+      const url = (APP_STATE.config.logo_amtsilati_url || '').trim();
+      return url ? url : FALLBACK_LOGO_AMTSILATI;
+    }
+
+    function applyBrandingToUI() {
+      const cfg = APP_STATE.config;
+      document.getElementById('hdrNamaLembaga').textContent = cfg.nama_lembaga || 'PP. MIFTAHUL ULUM AMTSILATI';
+      document.getElementById('hdrSubjudul').textContent = cfg.subjudul_lembaga || 'Sistem Rekapan Kehadiran & Bisyaroh Asatidz Bulanan';
+
+      const imgP = document.getElementById('hdrLogoPondok');
+      imgP.onerror = function() { this.onerror = null; this.src = FALLBACK_LOGO_PONDOK; };
+      imgP.src = getLogoPondokSrc();
+
+      const imgA = document.getElementById('hdrLogoAmtsilati');
+      imgA.onerror = function() { this.onerror = null; this.src = FALLBACK_LOGO_AMTSILATI; };
+      imgA.src = getLogoAmtsilatiSrc();
+
+      // Isi form pengaturan jika ada
+      if (document.getElementById('cfgNamaLembaga')) {
+        document.getElementById('cfgNamaLembaga').value = cfg.nama_lembaga || '';
+        document.getElementById('cfgSubjudul').value = cfg.subjudul_lembaga || '';
+        document.getElementById('cfgAlamat').value = cfg.alamat_lembaga || '';
+        document.getElementById('cfgKotaTtd').value = cfg.kota_ttd || 'Jabung';
+        document.getElementById('cfgLogoPondok').value = cfg.logo_pondok_url || '';
+        document.getElementById('cfgLogoAmtsilati').value = cfg.logo_amtsilati_url || '';
+        document.getElementById('cfgNamaBendahara').value = cfg.nama_bendahara || '';
+      }
+    }
+
+    async function fetchPublicConfig() {
+      if (!WEB_APP_URL || WEB_APP_URL.indexOf('GANTI_DENGAN') === 0) return;
+      try {
+        const res = await fetch(WEB_APP_URL + '?action=getConfig');
+        const data = await res.json();
+        if (data.ok && data.config) {
+          APP_STATE.config = Object.assign(APP_STATE.config, data.config);
+          applyBrandingToUI();
+        }
+      } catch (e) {
+        console.warn('Menggunakan konfigurasi lokal default:', e);
+      }
+    }
+
+    /* ============================================================================
+     * HELPER FORMAT RUPIAH, PERIODE TEKS & WHATSAPP
+     * ============================================================================ */
+    function formatRupiah(angka) {
+      const n = Math.max(0, parseInt(angka || 0, 10) || 0);
+      return 'Rp' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function formatPeriodeIndo(ym) {
+      const str = String(ym || '').trim();
+      const parts = str.split('-');
+      if (parts.length !== 2) return str;
+      const bulanNames = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+      ];
+      const idx = parseInt(parts[1], 10) - 1;
+      const namaBulan = bulanNames[idx] || parts[1];
+      return namaBulan + ' ' + parts[0] + ' (' + str + ')';
+    }
+
+    function normalizeWaClient(raw) {
+      let d = String(raw || '').replace(/\D/g, '');
+      if (!d) return '';
+      if (d.startsWith('0')) d = '62' + d.slice(1);
+      else if (d.startsWith('8')) d = '62' + d;
+      return d;
+    }
+
+    function buildWhatsAppLink(item) {
+      const wa = normalizeWaClient(item.no_wa);
+      if (!wa) return '';
+      const lembaga = String(APP_STATE.config.nama_lembaga || 'PP. MIFTAHUL ULUM AMTSILATI').trim();
+      const periodeLabel = formatPeriodeIndo(item.periode);
+      const hadir = parseInt(item.jumlah_kehadiran || 0, 10) || 0;
+      const pokok = hadir * TARIF_BAKU;
+      const tunj = parseInt(item.tunjangan || 0, 10) || 0;
+      const pot = parseInt(item.potongan || 0, 10) || 0;
+      const total = Math.max(0, pokok + tunj - pot);
+
+      const lines = [
+        '*KONFIRMASI BISYAROH ASATIDZ*',
+        '*' + lembaga + '*',
+        '------------------------------',
+        'Assalamu\'alaikum Wr. Wb.',
+        'Yth. ' + (item.jabatan_jenjang === 'Asatidzah' ? 'Ustadzah' : 'Ustadz') + ' *' + item.nama + '* (' + item.user_id + ')',
+        '',
+        'Rincian bisyaroh periode *' + periodeLabel + '*:',
+        '- Kehadiran : *' + hadir + 'x*',
+        '- Tarif / Hadir : *' + formatRupiah(TARIF_BAKU) + '*',
+        '- Bisyaroh Pokok : *' + formatRupiah(pokok) + '*'
+      ];
+
+      if (tunj > 0) {
+        lines.push('- Tunjangan : *+' + formatRupiah(tunj) + '*');
+      }
+      if (pot > 0) {
+        lines.push('- Potongan : *-' + formatRupiah(pot) + '*');
+      }
+
+      lines.push('- *Total Diterima : ' + formatRupiah(total) + '*');
+      lines.push('------------------------------');
+      lines.push('- Status : *' + (item.status_transfer || 'Belum Ditransfer') + '*');
+
+      if (item.tanggal_transfer) {
+        lines.push('- Tanggal : ' + item.tanggal_transfer);
+      }
+      if (item.tujuan_transfer) {
+        lines.push('- Tujuan : ' + item.tujuan_transfer);
+      }
+      if (item.no_referensi) {
+        lines.push('- No. Ref : ' + item.no_referensi);
+      }
+      if (item.bukti_url) {
+        lines.push('- Bukti Transfer : ' + item.bukti_url);
+      }
+
+      lines.push('');
+      lines.push('Jazakumullahu khairan katsiran atas khidmah & pengabdiannya.');
+      lines.push('Wassalamu\'alaikum Wr. Wb.');
+
+      return 'https://wa.me/' + wa + '?text=' + encodeURIComponent(lines.join('\n'));
+    }
+    function tujuan(x) {
+      return [x.bank_ewallet, x.no_rekening].filter(function(v) { return v && v !== '-'; }).join(' - ') || '-';
+    }
+    function kirimWa(idx) {
+      const url = buildWhatsAppLink(APP_STATE.rekapItems[idx]);
+      if (!url) return showToast('Isi nomor WhatsApp dahulu.');
+      window.open(url, '_blank');
+    }
+    function cari(id, q) {
+      document.querySelectorAll('#' + id + ' tr').forEach(function(tr) {
+        tr.style.display = tr.textContent.toLowerCase().indexOf(q.toLowerCase()) > -1 ? '' : 'none';
+      });
+    }
+    async function gantiPin() {
+      const baru = prompt('PIN baru (minimal 6 karakter):');
+      if (!baru) return;
+      try {
+        await callApi({ action: 'changePin', auth: APP_STATE.auth, new_pin: baru.trim() });
+        APP_STATE.auth.pin = baru.trim();
+        showToast('PIN berhasil diganti.');
+      } catch (err) { alert(err.message); }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() {
+        el.classList.remove('show');
+      }, 3400);
+    }
+
+    async function callApi(payload) {
+      if (!WEB_APP_URL || WEB_APP_URL.indexOf('GANTI_DENGAN') === 0) {
+        throw new Error('URL Web App Apps Script (/exec) belum dipasang pada konstanta WEB_APP_URL.');
+      }
+      const response = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!result.ok) {
+        throw new Error(result.error || 'Terjadi kesalahan pada server Apps Script.');
+      }
+      return result;
+    }
+
+    /* ============================================================================
+     * LOGIN & NAVIGASI PERAN
+     * ============================================================================ */
+    function selectLoginRole(role) {
+      APP_STATE.selectedRole = role;
+      document.querySelectorAll('.role-tab').forEach(function(tab) {
+        tab.classList.toggle('active', tab.getAttribute('data-role') === role);
+      });
+      const labelMap = {
+        PENDIDIKAN: 'Masuk sebagai Petugas Pendidikan',
+        BENDAHARA: 'Masuk sebagai Petugas Bendahara',
+        ASATIDZ: 'Masuk ke Portal Asatidz'
+      };
+      document.getElementById('btnLoginSubmit').textContent = labelMap[role];
+    }
+
+    async function handleLoginSubmit(e) {
+      e.preventDefault();
+      const userId = document.getElementById('loginUserId').value.trim().toUpperCase();
+      const pin = document.getElementById('loginPin').value.trim();
+      const btn = document.getElementById('btnLoginSubmit');
+      btn.disabled = true;
+
+      try {
+        const res = await callApi({
+          action: 'login',
+          role: APP_STATE.selectedRole,
+          user_id: userId,
+          pin: pin
+        });
+
+        APP_STATE.auth = { user_id: userId, pin: pin };
+        APP_STATE.user = res.user;
+        if (res.config) {
+          APP_STATE.config = Object.assign(APP_STATE.config, res.config);
+          applyBrandingToUI();
+        }
+
+        document.getElementById('sessionUserLabel').textContent = res.user.nama + ' (' + res.user.role + ')';
+        document.getElementById('btnLogout').classList.remove('hidden');
+        document.body.dataset.role = res.user.role;
+        document.getElementById('pageTitle').textContent = { PENDIDIKAN: 'Kehadiran & WhatsApp', BENDAHARA: 'Transfer Bisyaroh', ASATIDZ: 'Slip Bisyaroh Saya' }[res.user.role];
+        if (res.user.role === 'PENDIDIKAN') switchPendSubTab('rekap');
+        document.getElementById('viewLogin').classList.add('hidden');
+
+        if (res.user.role === 'PENDIDIKAN') {
+          document.getElementById('viewPendidikan').classList.remove('hidden');
+          await loadPendidikanRekap();
+          await loadMasterUsers();
+        } else if (res.user.role === 'BENDAHARA') {
+          document.getElementById('viewBendahara').classList.remove('hidden');
+          await loadBendaharaRekap();
+        } else {
+          document.getElementById('viewAsatidz').classList.remove('hidden');
+          await loadAsatidzSlip();
+        }
+        showToast('Berhasil masuk sebagai ' + res.user.nama);
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function logoutApp() {
+      APP_STATE.auth = null;
+      APP_STATE.user = null;
+      APP_STATE.rekapItems = [];
+      delete document.body.dataset.role;
+      document.getElementById('pageTitle').textContent = 'Bisyaroh Asatidz Amtsilati';
+      document.getElementById('loginPin').value = '';
+      document.getElementById('sessionUserLabel').textContent = 'Belum Login';
+      document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('viewPendidikan').classList.add('hidden');
+      document.getElementById('viewBendahara').classList.add('hidden');
+      document.getElementById('viewAsatidz').classList.add('hidden');
+      document.getElementById('viewLogin').classList.remove('hidden');
+    }
+
+    /* ============================================================================
+     * PORTAL PETUGAS PENDIDIKAN
+     * ============================================================================ */
+    function switchPendSubTab(tab) {
+      ['rekap', 'master', 'config'].forEach(function(t) {
+        const btn = document.getElementById('tabPend' + t.charAt(0).toUpperCase() + t.slice(1));
+        const pnl = document.getElementById('panelPend' + t.charAt(0).toUpperCase() + t.slice(1));
+        btn.classList.toggle('active', t === tab);
+        pnl.classList.toggle('hidden', t !== tab);
+        if (t === tab) document.getElementById('pageTitle').textContent = btn.textContent;
+      });
+    }
+
+    async function loadPendidikanRekap() {
+      const periode = String(document.getElementById('pendPeriode').value || '').trim();
+      if (!periode) return;
+      try {
+        showToast('Memuat data kehadiran periode ' + periode + '...');
+        const res = await callApi({
+          action: 'getRekapPeriode',
+          auth: APP_STATE.auth,
+          periode: periode
+        });
+        APP_STATE.rekapItems = res.items || [];
+        renderPendidikanTable();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function renderPendidikanTable() {
+      const tbody = document.getElementById('tbodyPendRekap');
+      tbody.innerHTML = '';
+
+      let totalAsatidz = APP_STATE.rekapItems.length;
+      let totalHadir = 0;
+      let totalPokok = 0;
+
+      APP_STATE.rekapItems.forEach(function(item, idx) {
+        const hadir = parseInt(item.jumlah_kehadiran || 0, 10);
+        const pokok = hadir * TARIF_BAKU;
+        totalHadir += hadir;
+        totalPokok += pokok;
+
+        const statusClass = item.status_transfer === 'Sudah Ditransfer'
+          ? 'badge-sudah'
+          : (item.status_transfer === 'Proses' ? 'badge-proses' : 'badge-belum');
+
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="col-nowrap">' + (idx + 1) + '</td>' +
+          '<td class="col-nowrap"><strong>' + escapeHtml(item.user_id) + '</strong></td>' +
+          '<td><strong>' + escapeHtml(item.nama) + '</strong><br><small style="color:var(--muted);">' + escapeHtml(item.jabatan_jenjang + (item.bank_ewallet ? ', ' + item.bank_ewallet : '')) + '</small></td>' +
+          '<td class="col-nowrap"><input type="text" class="input-wa-inline" value="' + escapeHtml(item.no_wa || '') + '" placeholder="628..." oninput="updatePendRowField(' + idx + ', \'no_wa\', this.value)" /> <button type="button" class="btn btn-wa btn-sm" onclick="kirimWa(' + idx + ')">Kirim WA</button></td>' +
+          '<td class="col-nowrap"><input type="number" min="0" max="62" class="input-hadir" value="' + hadir + '" oninput="updatePendHadirRealtime(' + idx + ', this.value)" /></td>' +
+          '<td class="col-nowrap" id="pendPokokCell_' + idx + '"><strong>' + formatRupiah(pokok) + '</strong></td>' +
+          '<td><input type="text" class="input-note-inline" value="' + escapeHtml(item.catatan_pendidikan || '') + '" placeholder="Catatan..." oninput="updatePendRowField(' + idx + ', \'catatan_pendidikan\', this.value)" /></td>' +
+          '<td class="col-nowrap"><span class="badge ' + statusClass + '">' + escapeHtml(item.status_transfer || 'Belum Ditransfer') + '</span></td>';
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('pendStatsGrid').innerHTML =
+        '<div class="stat-box"><div class="stat-label">Periode Aktif</div><div class="stat-val">' + escapeHtml(document.getElementById('pendPeriode').value) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">Total Asatidz</div><div class="stat-val">' + totalAsatidz + ' Orang</div></div>' +
+        '<div class="stat-box"><div class="stat-label">Akumulasi Kehadiran</div><div class="stat-val" id="statPendTotalHadir">' + totalHadir + ' Kali</div></div>' +
+        '<div class="stat-box"><div class="stat-label">Estimasi Bisyaroh Pokok</div><div class="stat-val" id="statPendTotalPokok">' + formatRupiah(totalPokok) + '</div></div>';
+    }
+
+    // Pembaruan real-time saat mengetik angka kehadiran (oninput)
+    function updatePendHadirRealtime(idx, val) {
+      const hadir = Math.max(0, parseInt(val || 0, 10) || 0);
+      APP_STATE.rekapItems[idx].jumlah_kehadiran = hadir;
+      APP_STATE.rekapItems[idx].bisyaroh_pokok = hadir * TARIF_BAKU;
+
+      const cell = document.getElementById('pendPokokCell_' + idx);
+      if (cell) cell.innerHTML = '<strong>' + formatRupiah(hadir * TARIF_BAKU) + '</strong>';
+
+      let sumHadir = 0;
+      let sumPokok = 0;
+      APP_STATE.rekapItems.forEach(function(x) {
+        const h = parseInt(x.jumlah_kehadiran || 0, 10) || 0;
+        sumHadir += h;
+        sumPokok += h * TARIF_BAKU;
+      });
+      const elH = document.getElementById('statPendTotalHadir');
+      const elP = document.getElementById('statPendTotalPokok');
+      if (elH) elH.textContent = sumHadir + ' Kali';
+      if (elP) elP.textContent = formatRupiah(sumPokok);
+    }
+
+    function updatePendRowField(idx, field, val) {
+      APP_STATE.rekapItems[idx][field] = val;
+    }
+
+    async function saveKehadiranBatch() {
+      const periode = String(document.getElementById('pendPeriode').value || '').trim();
+      const btn = document.getElementById('btnSaveKehadiran');
+      btn.disabled = true;
+      try {
+        const payloadItems = APP_STATE.rekapItems.map(function(x) {
+          return {
+            user_id: x.user_id,
+            jumlah_kehadiran: parseInt(x.jumlah_kehadiran || 0, 10) || 0,
+            no_wa: normalizeWaClient(x.no_wa),
+            catatan_pendidikan: x.catatan_pendidikan || ''
+          };
+        });
+        const res = await callApi({
+          action: 'saveKehadiranBatch',
+          auth: APP_STATE.auth,
+          periode: periode,
+          items: payloadItems
+        });
+        APP_STATE.rekapItems = res.items || [];
+        renderPendidikanTable();
+        showToast('Kehadiran periode ' + periode + ' tersimpan & bisyaroh pokok diperbarui!');
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* MASTER USERS (PENDIDIKAN) */
+    async function loadMasterUsers() {
+      try {
+        const res = await callApi({ action: 'listUsers', auth: APP_STATE.auth });
+        APP_STATE.masterUsers = res.users || [];
+        renderMasterUsersTable();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function renderMasterUsersTable() {
+      const tbody = document.getElementById('tbodyPendUsers');
+      tbody.innerHTML = '';
+      APP_STATE.masterUsers.forEach(function(u) {
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="col-nowrap"><strong>' + escapeHtml(u.user_id) + '</strong></td>' +
+          '<td>' + escapeHtml(u.nama) + '</td>' +
+          '<td class="col-nowrap"><span class="badge badge-proses">' + escapeHtml(u.role) + '</span></td>' +
+          '<td>' + escapeHtml(u.jabatan_jenjang) + '</td>' +
+          '<td class="col-nowrap">' + escapeHtml(u.bank_ewallet) + '</td>' +
+          '<td class="col-nowrap">' + escapeHtml(u.no_rekening) + '</td>' +
+          '<td class="col-nowrap">' + escapeHtml(u.no_wa || '-') + '</td>' +
+          '<td class="col-nowrap"><span class="badge ' + (u.status_aktif === 'AKTIF' ? 'badge-sudah' : 'badge-belum') + '">' + escapeHtml(u.status_aktif) + '</span></td>' +
+          '<td class="col-nowrap">' +
+            '<button type="button" class="btn btn-outline btn-sm" onclick=\'openUserModal(' + JSON.stringify(u).replace(/'/g, "&#39;") + ')\'>Edit</button> ' +
+            '<button type="button" class="btn btn-danger btn-sm" onclick="deleteUserRecord(\'' + escapeHtml(u.user_id) + '\')">Hapus</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openUserModal(u) {
+      document.getElementById('modalUserTitle').textContent = u ? 'Edit Pengguna: ' + u.user_id : 'Tambah Asatidz / Pengguna Baru';
+      document.getElementById('usrId').value = u ? u.user_id : '';
+      document.getElementById('usrId').readOnly = Boolean(u);
+      document.getElementById('usrRole').value = u ? u.role : 'ASATIDZ';
+      document.getElementById('usrNama').value = u ? u.nama : '';
+      document.getElementById('usrJabatan').value = u ? u.jabatan_jenjang : '';
+      document.getElementById('usrBank').value = u ? u.bank_ewallet : '';
+      document.getElementById('usrRek').value = u ? u.no_rekening : '';
+      document.getElementById('usrWa').value = u ? u.no_wa : '';
+      document.getElementById('usrStatus').value = u ? u.status_aktif : 'AKTIF';
+      document.getElementById('usrPin').value = '';
+      document.getElementById('modalUser').classList.add('open');
+    }
+
+    async function submitUserForm(e) {
+      e.preventDefault();
+      try {
+        const res = await callApi({
+          action: 'saveUser',
+          auth: APP_STATE.auth,
+          user: {
+            user_id: document.getElementById('usrId').value.trim().toUpperCase(),
+            role: document.getElementById('usrRole').value,
+            nama: document.getElementById('usrNama').value.trim(),
+            jabatan_jenjang: document.getElementById('usrJabatan').value.trim(),
+            bank_ewallet: document.getElementById('usrBank').value.trim(),
+            no_rekening: document.getElementById('usrRek').value.trim(),
+            no_wa: document.getElementById('usrWa').value.trim(),
+            status_aktif: document.getElementById('usrStatus').value,
+            pin: document.getElementById('usrPin').value.trim()
+          }
+        });
+        APP_STATE.masterUsers = res.users || [];
+        renderMasterUsersTable();
+        closeModal('modalUser');
+        await loadPendidikanRekap();
+        showToast('Data master pengguna berhasil disimpan.');
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function deleteUserRecord(uid) {
+      if (!confirm('Hapus pengguna ' + uid + ' dari master data?')) return;
+      try {
+        const res = await callApi({ action: 'deleteUser', auth: APP_STATE.auth, user_id: uid });
+        APP_STATE.masterUsers = res.users || [];
+        renderMasterUsersTable();
+        await loadPendidikanRekap();
+        showToast('Pengguna ' + uid + ' dihapus.');
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    async function saveSystemConfig(e) {
+      e.preventDefault();
+      try {
+        const newCfg = {
+          nama_lembaga: document.getElementById('cfgNamaLembaga').value.trim(),
+          subjudul_lembaga: document.getElementById('cfgSubjudul').value.trim(),
+          alamat_lembaga: document.getElementById('cfgAlamat').value.trim(),
+          kota_ttd: document.getElementById('cfgKotaTtd').value.trim(),
+          logo_pondok_url: document.getElementById('cfgLogoPondok').value.trim(),
+          logo_amtsilati_url: document.getElementById('cfgLogoAmtsilati').value.trim(),
+          nama_bendahara: document.getElementById('cfgNamaBendahara').value.trim()
+        };
+        const res = await callApi({ action: 'saveConfig', auth: APP_STATE.auth, config: newCfg });
+        APP_STATE.config = Object.assign(APP_STATE.config, res.config || {});
+        applyBrandingToUI();
+        showToast('Identitas lembaga dan URL logo berhasil diperbarui.');
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    /* ============================================================================
+     * PORTAL PETUGAS BENDAHARA
+     * ============================================================================ */
+    async function loadBendaharaRekap() {
+      const periode = String(document.getElementById('bendPeriode').value || '').trim();
+      if (!periode) return;
+      try {
+        showToast('Memuat data bisyaroh periode ' + periode + '...');
+        const res = await callApi({
+          action: 'getRekapPeriode',
+          auth: APP_STATE.auth,
+          periode: periode
+        });
+        APP_STATE.rekapItems = res.items || [];
+        renderBendaharaTable();
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function renderBendaharaTable() {
+      const tbody = document.getElementById('tbodyBendRekap');
+      tbody.innerHTML = '';
+
+      let totalPokok = 0;
+      let totalCair = 0;
+      let sudahCount = 0;
+
+      APP_STATE.rekapItems.forEach(function(item, idx) {
+        const hadir = parseInt(item.jumlah_kehadiran || 0, 10);
+        const pokok = hadir * TARIF_BAKU;
+        const tunj = parseInt(item.tunjangan || 0, 10);
+        const pot = parseInt(item.potongan || 0, 10);
+        const total = Math.max(0, pokok + tunj - pot);
+
+        totalPokok += pokok;
+        totalCair += total;
+        if (item.status_transfer === 'Sudah Ditransfer') sudahCount++;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td class="col-nowrap"><strong>' + escapeHtml(item.user_id) + '</strong></td>' +
+          '<td><strong>' + escapeHtml(item.nama) + '</strong><br><small style="color:var(--muted);">' + escapeHtml(tujuan(item)) + '</small></td>' +
+          
+          '<td class="col-nowrap" style="text-align:center;"><strong>' + hadir + 'x</strong></td>' +
+          '<td class="col-nowrap">' + formatRupiah(pokok) + '</td>' +
+          '<td class="col-nowrap"><input type="number" min="0" class="input-nominal" value="' + tunj + '" oninput="updateBendNominal(' + idx + ', \'tunjangan\', this.value)" /></td>' +
+          '<td class="col-nowrap"><input type="number" min="0" class="input-nominal" value="' + pot + '" oninput="updateBendNominal(' + idx + ', \'potongan\', this.value)" /></td>' +
+          '<td class="col-nowrap" id="bendTotalCell_' + idx + '"><strong style="color:var(--primary);">' + formatRupiah(total) + '</strong></td>' +
+          '<td class="col-nowrap">' +
+            '<select class="form-control" style="min-width:142px; padding:6px 8px; font-size:12.5px;" onchange="updateBendField(' + idx + ', \'status_transfer\', this.value)">' +
+              '<option value="Belum Ditransfer" ' + (item.status_transfer === 'Belum Ditransfer' ? 'selected' : '') + '>Belum Ditransfer</option>' +
+              '<option value="Proses" ' + (item.status_transfer === 'Proses' ? 'selected' : '') + '>Proses</option>' +
+              '<option value="Sudah Ditransfer" ' + (item.status_transfer === 'Sudah Ditransfer' ? 'selected' : '') + '>Sudah Ditransfer</option>' +
+            '</select>' +
+          '</td>' +
+          '<td class="col-nowrap">' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="openTransferModal(' + idx + ')">Transfer / Bukti</button> ' +
+            '<button type="button" class="btn btn-outline btn-sm" onclick="openSlipPreview(APP_STATE.rekapItems[' + idx + '])">Slip</button>' +
+          '</td>';
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('bendStatsGrid').innerHTML =
+        '<div class="stat-box"><div class="stat-label">Periode Bisyaroh</div><div class="stat-val">' + escapeHtml(document.getElementById('bendPeriode').value) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">Total Bisyaroh Pokok</div><div class="stat-val">' + formatRupiah(totalPokok) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">Total Anggaran Dicairkan</div><div class="stat-val" id="statBendTotalCair">' + formatRupiah(totalCair) + '</div></div>' +
+        '<div class="stat-box"><div class="stat-label">Terkirim / Selesai</div><div class="stat-val">' + sudahCount + ' / ' + APP_STATE.rekapItems.length + '</div></div>';
+    }
+
+    function updateBendNominal(idx, field, val) {
+      const num = Math.max(0, parseInt(val || 0, 10) || 0);
+      APP_STATE.rekapItems[idx][field] = num;
+      const item = APP_STATE.rekapItems[idx];
+      const pokok = (parseInt(item.jumlah_kehadiran || 0, 10) || 0) * TARIF_BAKU;
+      const total = Math.max(0, pokok + (parseInt(item.tunjangan || 0, 10) || 0) - (parseInt(item.potongan || 0, 10) || 0));
+      item.total_diterima = total;
+
+      const cell = document.getElementById('bendTotalCell_' + idx);
+      if (cell) cell.innerHTML = '<strong style="color:var(--primary);">' + formatRupiah(total) + '</strong>';
+
+      let sumAll = 0;
+      APP_STATE.rekapItems.forEach(function(x) {
+        const p = (parseInt(x.jumlah_kehadiran || 0, 10) || 0) * TARIF_BAKU;
+        sumAll += Math.max(0, p + (parseInt(x.tunjangan || 0, 10) || 0) - (parseInt(x.potongan || 0, 10) || 0));
+      });
+      const elSum = document.getElementById('statBendTotalCair');
+      if (elSum) elSum.textContent = formatRupiah(sumAll);
+    }
+
+    function updateBendField(idx, field, val) {
+      APP_STATE.rekapItems[idx][field] = val;
+    }
+
+    async function saveTransferBatch() {
+      const periode = String(document.getElementById('bendPeriode').value || '').trim();
+      const btn = document.getElementById('btnSaveBendBatch');
+      btn.disabled = true;
+      try {
+        const res = await callApi({
+          action: 'saveTransferBatch',
+          auth: APP_STATE.auth,
+          periode: periode,
+          items: APP_STATE.rekapItems
+        });
+        APP_STATE.rekapItems = res.items || [];
+        renderBendaharaTable();
+        showToast('Perubahan tabel Bendahara berhasil disimpan.');
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* MODAL TRANSFER & UPLOAD BUKTI KE DRIVE */
+    function openTransferModal(idx) {
+      const item = APP_STATE.rekapItems[idx];
+      if (!item) return;
+      const hadir = parseInt(item.jumlah_kehadiran || 0, 10);
+      const pokok = hadir * TARIF_BAKU;
+      APP_STATE.modalPokok = pokok;
+
+      document.getElementById('modalTfTitle').textContent = 'Detail Transfer: ' + item.nama + ' (' + item.periode + ')';
+      document.getElementById('tfUserId').value = item.user_id;
+      document.getElementById('tfNama').value = item.nama + ' (' + item.user_id + ')';
+      document.getElementById('tfPokokDisplay').value = hadir + ' hadir × Rp25.000 = ' + formatRupiah(pokok);
+      document.getElementById('tfTunjangan').value = item.tunjangan || 0;
+      document.getElementById('tfPotongan').value = item.potongan || 0;
+      document.getElementById('tfStatus').value = item.status_transfer || 'Belum Ditransfer';
+      document.getElementById('tfTanggal').value = item.tanggal_transfer || new Date().toISOString().slice(0, 10);
+      document.getElementById('tfNoWa').value = item.no_wa || '';
+      document.getElementById('tfTujuan').value = item.tujuan_transfer || tujuan(item);
+      document.getElementById('tfReferensi').value = item.no_referensi || '';
+      document.getElementById('tfCatatan').value = item.catatan_bendahara || '';
+      document.getElementById('tfFileBukti').value = '';
+
+      recalcModalTransfer();
+      renderBuktiPreviewInModal(item.bukti_url);
+      document.getElementById('modalTransfer').classList.add('open');
+    }
+
+    function recalcModalTransfer() {
+      const tunj = Math.max(0, parseInt(document.getElementById('tfTunjangan').value || 0, 10) || 0);
+      const pot = Math.max(0, parseInt(document.getElementById('tfPotongan').value || 0, 10) || 0);
+      const total = Math.max(0, APP_STATE.modalPokok + tunj - pot);
+      document.getElementById('tfTotalDisplay').value = formatRupiah(total);
+    }
+
+    function renderBuktiPreviewInModal(url) {
+      const box = document.getElementById('tfBuktiPreview');
+      if (url) {
+        box.classList.remove('hidden');
+        box.innerHTML =
+          '<div style="font-size:12px; font-weight:700; color:var(--success);">Bukti Transfer Tersimpan di Google Drive:</div>' +
+          '<img src="' + escapeHtml(url) + '" alt="Bukti Transfer" />' +
+          '<div style="margin-top:6px;"><a href="' + escapeHtml(url) + '" target="_blank" style="font-size:12px;">Buka Gambar Penuh</a></div>';
+      } else {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+      }
+    }
+
+    async function uploadBuktiFile() {
+      const fileInput = document.getElementById('tfFileBukti');
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) {
+        alert('Pilih file foto bukti transfer (JPG/PNG) terlebih dahulu.');
+        return;
+      }
+      const periode = String(document.getElementById('bendPeriode').value || '').trim();
+      const uid = document.getElementById('tfUserId').value;
+      const btn = document.getElementById('btnUploadBukti');
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah ke Drive...';
+
+      try {
+        const base64Data = await fileToBase64(file);
+        const res = await callApi({
+          action: 'uploadBuktiTransfer',
+          auth: APP_STATE.auth,
+          periode: periode,
+          user_id: uid,
+          file_name: file.name,
+          mime_type: file.type || 'image/jpeg',
+          base64_data: base64Data
+        });
+        if (res.rekap && res.rekap.items) {
+          APP_STATE.rekapItems = res.rekap.items;
+          renderBendaharaTable();
+        }
+        renderBuktiPreviewInModal(res.bukti_url);
+        recalcModalTransfer();
+        showToast('Foto bukti transfer berhasil diunggah ke Google Drive!');
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unggah Foto Bukti';
+      }
+    }
+
+    function fileToBase64(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onload = function() { resolve(reader.result); };
+        reader.onerror = function(err) { reject(err); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitSingleTransfer(e) {
+      e.preventDefault();
+      const periode = String(document.getElementById('bendPeriode').value || '').trim();
+      const uid = document.getElementById('tfUserId').value;
+      const btn = document.getElementById('btnSaveSingleTf');
+      btn.disabled = true;
+
+      try {
+        const res = await callApi({
+          action: 'saveSingleTransfer',
+          auth: APP_STATE.auth,
+          item: {
+            periode: periode,
+            user_id: uid,
+            tunjangan: document.getElementById('tfTunjangan').value,
+            potongan: document.getElementById('tfPotongan').value,
+            status_transfer: document.getElementById('tfStatus').value,
+            tanggal_transfer: document.getElementById('tfTanggal').value,
+            no_wa: document.getElementById('tfNoWa').value,
+            tujuan_transfer: document.getElementById('tfTujuan').value,
+            no_referensi: document.getElementById('tfReferensi').value,
+            catatan_bendahara: document.getElementById('tfCatatan').value
+          }
+        });
+        APP_STATE.rekapItems = res.items || [];
+        renderBendaharaTable();
+        closeModal('modalTransfer');
+        showToast('Status & detail transfer berhasil diperbarui.');
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function previewSlipFromModal() {
+      const uid = document.getElementById('tfUserId').value;
+      const base = APP_STATE.rekapItems.find(function(x) { return x.user_id === uid; }) || {};
+      const hadir = parseInt(base.jumlah_kehadiran || 0, 10);
+      const pokok = hadir * TARIF_BAKU;
+      const tunj = parseInt(document.getElementById('tfTunjangan').value || 0, 10) || 0;
+      const pot = parseInt(document.getElementById('tfPotongan').value || 0, 10) || 0;
+      const slipObj = Object.assign({}, base, {
+        tunjangan: tunj,
+        potongan: pot,
+        bisyaroh_pokok: pokok,
+        total_diterima: Math.max(0, pokok + tunj - pot),
+        status_transfer: document.getElementById('tfStatus').value,
+        tanggal_transfer: document.getElementById('tfTanggal').value,
+        tujuan_transfer: document.getElementById('tfTujuan').value,
+        no_referensi: document.getElementById('tfReferensi').value,
+        catatan_bendahara: document.getElementById('tfCatatan').value
+      });
+      openSlipPreview(slipObj);
+    }
+
+    /* ============================================================================
+     * PORTAL ASATIDZ & TANDA TRANSFER RESMI (CETAK & EKSPOR JPG)
+     * ============================================================================ */
+    async function loadAsatidzSlip() {
+      const periode = String(document.getElementById('asatidzPeriode').value || '').trim();
+      if (!periode) return;
+      try {
+        showToast('Memuat data bisyaroh Anda...');
+        const res = await callApi({
+          action: 'getAsatidzSlip',
+          auth: APP_STATE.auth,
+          periode: periode
+        });
+        const slip = res.slip;
+        const actionBox = document.getElementById('asatidzActionButtons');
+        const container = document.getElementById('asatidzSlipContainer');
+
+        if (!slip) {
+          actionBox.innerHTML = '';
+          container.innerHTML = '<p style="text-align:center; color:var(--muted); padding:24px;">Data rekapan untuk periode ' + escapeHtml(periode) + ' belum tersedia.</p>';
+          return;
+        }
+
+        APP_STATE.activeSlipData = slip;
+        const canDownload = (slip.status_transfer === 'Sudah Ditransfer' || slip.status_transfer === 'Proses');
+
+        if (canDownload) {
+          actionBox.innerHTML =
+            '<button type="button" class="btn btn-primary btn-sm" onclick="printActiveAsatidzSlip()">Cetak / Save PDF</button>' +
+            '<button type="button" class="btn btn-accent btn-sm" onclick="downloadSlipAsJpg()">Unduh Tanda Transfer (.jpg)</button>';
+        } else {
+          actionBox.innerHTML = '<span class="badge badge-belum">Menunggu Proses Transfer Bendahara</span>';
+        }
+
+        container.innerHTML = '<div id="printAreaWrapper">' + buildSlipHtml(slip) + '</div>';
+      } catch (err) {
+        alert(err.message);
+      }
+    }
+
+    function printActiveAsatidzSlip() {
+      window.print();
+    }
+
+    function openSlipPreview(slipObj) {
+      APP_STATE.activeSlipData = slipObj;
+      document.getElementById('modalSlipBody').innerHTML = buildSlipHtml(slipObj);
+      document.getElementById('modalSlipPreview').classList.add('open');
+    }
+
+    function buildSlipHtml(s) {
+      const cfg = APP_STATE.config;
+      const hadir = parseInt(s.jumlah_kehadiran || 0, 10);
+      const pokok = hadir * TARIF_BAKU;
+      const tunj = parseInt(s.tunjangan || 0, 10);
+      const pot = parseInt(s.potongan || 0, 10);
+      const total = Math.max(0, pokok + tunj - pot);
+
+      const statusBadge = s.status_transfer === 'Sudah Ditransfer'
+        ? '<span class="badge badge-sudah">SUDAH DITRANSFER</span>'
+        : (s.status_transfer === 'Proses'
+            ? '<span class="badge badge-proses">PROSES TRANSFER</span>'
+            : '<span class="badge badge-belum">BELUM DITRANSFER</span>');
+
+      const buktiHtml = s.bukti_url
+        ? '<div class="bukti-preview-box">' +
+            '<div style="font-size:12px; font-weight:700; color:#0f5132;">Lampiran Bukti Transfer:</div>' +
+            '<img src="' + escapeHtml(s.bukti_url) + '" alt="Bukti Transfer" />' +
+          '</div>'
+        : '';
+
+      return (
+        '<div class="slip-paper">' +
+          '<div class="slip-kop">' +
+            '<img class="slip-kop-logo" src="' + getLogoPondokSrc() + '" onerror="this.onerror=null;this.src=FALLBACK_LOGO_PONDOK;" alt="Logo Pondok" />' +
+            '<div class="slip-kop-center">' +
+              '<h2>' + escapeHtml(cfg.nama_lembaga || 'PP. MIFTAHUL ULUM AMTSILATI') + '</h2>' +
+              '<p>' + escapeHtml(cfg.subjudul_lembaga || 'Departemen Pendidikan & Bendahara Pusat') + '</p>' +
+              '<p>' + escapeHtml(cfg.alamat_lembaga || 'Jabung, Malang, Jawa Timur') + '</p>' +
+            '</div>' +
+            '<img class="slip-kop-logo" src="' + getLogoAmtsilatiSrc() + '" onerror="this.onerror=null;this.src=FALLBACK_LOGO_AMTSILATI;" alt="Logo Amtsilati" />' +
+          '</div>' +
+
+          '<div class="slip-doc-title">TANDA TRANSFER &amp; RINCIAN BISYAROH ASATIDZ</div>' +
+
+          '<table class="slip-meta-table">' +
+            '<tr>' +
+              '<td style="width:22%;"><strong>Nama Asatidz</strong></td><td style="width:33%;">: ' + escapeHtml(s.nama) + '</td>' +
+              '<td style="width:20%;"><strong>Periode Bulan</strong></td><td style="width:25%;">: ' + escapeHtml(formatPeriodeIndo(s.periode)) + '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td><strong>ID / NIP</strong></td><td>: ' + escapeHtml(s.user_id) + '</td>' +
+              '<td><strong>Status</strong></td><td>: ' + statusBadge + '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td><strong>Jabatan / Jenjang</strong></td><td>: ' + escapeHtml(s.jabatan_jenjang || '-') + '</td>' +
+              '<td><strong>Tgl Transfer</strong></td><td>: ' + escapeHtml(s.tanggal_transfer || '-') + '</td>' +
+            '</tr>' +
+            '<tr>' +
+              '<td><strong>Tujuan Transfer</strong></td><td>: ' + escapeHtml(s.tujuan_transfer || tujuan(s)) + '</td>' +
+              '<td><strong>No. Referensi</strong></td><td>: ' + escapeHtml(s.no_referensi || '-') + '</td>' +
+            '</tr>' +
+          '</table>' +
+
+          '<table class="slip-calc-table">' +
+            '<thead>' +
+              '<tr><th>Komponen Bisyaroh</th><th style="width:35%; text-align:right;">Nominal</th></tr>' +
+            '</thead>' +
+            '<tbody>' +
+              '<tr>' +
+                '<td>Bisyaroh Pokok (' + hadir + ' kehadiran × ' + formatRupiah(TARIF_BAKU) + ')</td>' +
+                '<td style="text-align:right;">' + formatRupiah(pokok) + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>Tunjangan Tambahan</td>' +
+                '<td style="text-align:right;">' + formatRupiah(tunj) + '</td>' +
+              '</tr>' +
+              '<tr>' +
+                '<td>Potongan</td>' +
+                '<td style="text-align:right;">-' + formatRupiah(pot) + '</td>' +
+              '</tr>' +
+              '<tr class="slip-total-row">' +
+                '<td>TOTAL BISYAROH DITERIMA</td>' +
+                '<td style="text-align:right;">' + formatRupiah(total) + '</td>' +
+              '</tr>' +
+            '</tbody>' +
+          '</table>' +
+
+          (s.catatan_pendidikan ? '<p style="font-size:12px; color:#475569;"><strong>Catatan Pendidikan:</strong> ' + escapeHtml(s.catatan_pendidikan) + '</p>' : '') +
+          (s.catatan_bendahara ? '<p style="font-size:12px; color:#475569;"><strong>Catatan Bendahara:</strong> ' + escapeHtml(s.catatan_bendahara) + '</p>' : '') +
+
+          buktiHtml +
+
+          '<div class="slip-footer-sign">' +
+            '<div style="color:#64748b; font-size:11.5px;">Dokumen sah diterbitkan oleh Sistem Bisyaroh Digital<br>' + escapeHtml(cfg.nama_lembaga || 'PP. MIFTAHUL ULUM AMTSILATI') + '</div>' +
+            '<div style="text-align:center;">' +
+              '<div>' + escapeHtml(cfg.kota_ttd || 'Jabung') + ', ' + escapeHtml(s.tanggal_transfer || new Date().toISOString().slice(0, 10)) + '</div>' +
+              '<div style="margin-top:38px; font-weight:700; text-decoration:underline;">' + escapeHtml(cfg.nama_bendahara || 'Bendahara PP. Miftahul Ulum Amtsilati') + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    /* ============================================================================
+     * EKSPOR GAMBAR JPG NATIVE HTML5 CANVAS (ANTI CORRUPT / ANTI TAINTED)
+     * ============================================================================ */
+    function loadSafeImageForCanvas(primarySrc, fallbackSrc) {
+      return new Promise(function(resolve) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = function() { resolve(img); };
+        img.onerror = function() {
+          const fb = new Image();
+          fb.onload = function() { resolve(fb); };
+          fb.onerror = function() { resolve(null); };
+          fb.src = fallbackSrc;
+        };
+        img.src = primarySrc;
+      });
+    }
+
+    async function downloadSlipAsJpg() {
+      const s = APP_STATE.activeSlipData;
+      if (!s) {
+        alert('Data tanda transfer belum tersedia.');
+        return;
+      }
+
+      showToast('Menyiapkan file gambar Tanda Transfer (.jpg)...');
+
+      const cfg = APP_STATE.config;
+      const canvas = document.createElement('canvas');
+      const W = 1080;
+      const H = 1280;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Latar putih bersih untuk format JPG
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, H);
+
+      // Bingkai luar hijau-emas
+      ctx.strokeStyle = '#0f5132';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.strokeStyle = '#d4a017';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(40, 40, W - 80, H - 80);
+
+      // Muat Logo Pondok & Logo Amtsilati (dengan fallback aman)
+      const [logoPondok, logoAmtsilati] = await Promise.all([
+        loadSafeImageForCanvas(getLogoPondokSrc(), FALLBACK_LOGO_PONDOK),
+        loadSafeImageForCanvas(getLogoAmtsilatiSrc(), FALLBACK_LOGO_AMTSILATI)
+      ]);
+
+      if (logoPondok) ctx.drawImage(logoPondok, 72, 68, 110, 110);
+      if (logoAmtsilati) ctx.drawImage(logoAmtsilati, W - 182, 68, 110, 110);
+
+      // Kop Lembaga
+      ctx.fillStyle = '#0f5132';
+      ctx.font = 'bold 32px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText((cfg.nama_lembaga || 'PP. MIFTAHUL ULUM AMTSILATI').toUpperCase(), W / 2, 108);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = '20px Arial';
+      ctx.fillText(cfg.subjudul_lembaga || 'Departemen Pendidikan & Bendahara Pusat', W / 2, 140);
+      ctx.fillText(cfg.alamat_lembaga || 'Jabung, Malang, Jawa Timur', W / 2, 168);
+
+      // Garis Kop
+      ctx.strokeStyle = '#0f5132';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(68, 198);
+      ctx.lineTo(W - 68, 198);
+      ctx.stroke();
+
+      // Banner Judul Slip
+      ctx.fillStyle = '#e8f5ee';
+      ctx.fillRect(68, 220, W - 136, 56);
+      ctx.fillStyle = '#0a3622';
+      ctx.font = 'bold 24px Arial';
+      ctx.fillText('TANDA TRANSFER & RINCIAN BISYAROH ASATIDZ', W / 2, 256);
+
+      // Identitas Asatidz & Detail Transfer
+      ctx.textAlign = 'left';
+      let y = 325;
+      const drawMeta = function(label, val) {
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 22px Arial';
+        ctx.fillText(label, 76, y);
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '22px Arial';
+        ctx.fillText(': ' + String(val || '-'), 340, y);
+        y += 42;
+      };
+
+      drawMeta('Nama Asatidz', s.nama);
+      drawMeta('ID / NIP Asatidz', s.user_id);
+      drawMeta('Jabatan / Jenjang', s.jabatan_jenjang || '-');
+      drawMeta('Periode Bulan', formatPeriodeIndo(s.periode));
+      drawMeta('Status Pembayaran', s.status_transfer || 'Belum Ditransfer');
+      drawMeta('Tanggal Transfer', s.tanggal_transfer || '-');
+      drawMeta('Tujuan Transfer', s.tujuan_transfer || tujuan(s));
+      drawMeta('No. Referensi', s.no_referensi || '-');
+
+      // Tabel Rincian Perhitungan
+      y += 18;
+      const hadir = parseInt(s.jumlah_kehadiran || 0, 10);
+      const pokok = hadir * TARIF_BAKU;
+      const tunj = parseInt(s.tunjangan || 0, 10);
+      const pot = parseInt(s.potongan || 0, 10);
+      const total = Math.max(0, pokok + tunj - pot);
+
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fillRect(68, y, W - 136, 52);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(68, y, W - 136, 52);
+      ctx.fillStyle = '#1e293b';
+      ctx.font = 'bold 22px Arial';
+      ctx.fillText('Komponen Perhitungan Bisyaroh', 88, y + 34);
+      ctx.textAlign = 'right';
+      ctx.fillText('Nominal', W - 88, y + 34);
+      y += 52;
+
+      const drawCalcRow = function(desc, amountStr, isTotal) {
+        ctx.fillStyle = isTotal ? '#e8f5ee' : '#ffffff';
+        ctx.fillRect(68, y, W - 136, isTotal ? 64 : 52);
+        ctx.strokeStyle = isTotal ? '#0f5132' : '#cbd5e1';
+        ctx.lineWidth = isTotal ? 3 : 1.5;
+        ctx.strokeRect(68, y, W - 136, isTotal ? 64 : 52);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = isTotal ? '#0a3622' : '#1e293b';
+        ctx.font = isTotal ? 'bold 24px Arial' : '21px Arial';
+        ctx.fillText(desc, 88, y + (isTotal ? 40 : 34));
+
+        ctx.textAlign = 'right';
+        ctx.fillText(amountStr, W - 88, y + (isTotal ? 40 : 34));
+        y += isTotal ? 64 : 52;
+      };
+
+      drawCalcRow('Bisyaroh Pokok (' + hadir + ' hadir x ' + formatRupiah(TARIF_BAKU) + ')', formatRupiah(pokok), false);
+      drawCalcRow('Tunjangan Tambahan', formatRupiah(tunj), false);
+      drawCalcRow('Potongan', '-' + formatRupiah(pot), false);
+      drawCalcRow('TOTAL BISYAROH DITERIMA', formatRupiah(total), true);
+
+      // Catatan & Pengesahan
+      y += 38;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#475569';
+      ctx.font = '19px Arial';
+      if (s.catatan_bendahara) {
+        ctx.fillText('Catatan: ' + s.catatan_bendahara, 76, y);
+        y += 34;
+      }
+
+      const signY = Math.max(y + 30, 1020);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '18px Arial';
+      ctx.fillText('Dokumen sah dicetak secara digital melalui sistem.', 76, signY + 40);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '20px Arial';
+      ctx.fillText((cfg.kota_ttd || 'Jabung') + ', ' + (s.tanggal_transfer || new Date().toISOString().slice(0, 10)), W - 260, signY);
+      ctx.font = 'bold 21px Arial';
+      ctx.fillText(cfg.nama_bendahara || 'Bendahara PP. Miftahul Ulum Amtsilati', W - 260, signY + 110);
+
+      // Ekspor menjadi berkas .jpg
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.download = 'Tanda_Transfer_' + s.periode + '_' + s.user_id + '.jpg';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File JPG Tanda Transfer berhasil diunduh.');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
