@@ -745,7 +745,7 @@
     .role-tab{border:0;background:none;border-radius:12px}
     .role-tab.active{background:#fff;box-shadow:var(--shadow)}
     #btnLoginSubmit{padding:13px}
-    @media (max-width:560px){.role-tabs{grid-template-columns:1fr}}
+    .role-tabs{grid-template-columns:1fr 1fr}
   
     /* LOGO */
     .side-brand .brand-logos,.login-logo{display:flex;align-items:center;gap:14px;width:max-content;background:#fff;border-radius:18px;padding:10px 14px}
@@ -779,7 +779,6 @@
       <button data-for="PENDIDIKAN" id="tabPendMaster" onclick="switchPendSubTab('master')" type="button">Data Asatidz</button>
       <button data-for="PENDIDIKAN" id="tabPendConfig" onclick="switchPendSubTab('config')" type="button">Identitas Lembaga</button>
       <button data-for="BENDAHARA" class="active" type="button">Transfer Bisyaroh</button>
-      <button data-for="ASATIDZ" class="active" type="button">Slip Bisyaroh Saya</button>
       <button type="button" onclick="gantiPin()">Ganti PIN</button>
     </nav>
     <a class="unduh-apk" href="Bisyaroh-Amtsilati.apk" download>&#11015; Download APK</a>
@@ -809,19 +808,13 @@
           <div class="role-tab" data-role="BENDAHARA" onclick="selectLoginRole('BENDAHARA')">
             Petugas Bendahara
           </div>
-          <div class="role-tab" data-role="ASATIDZ" onclick="selectLoginRole('ASATIDZ')">
-            Portal Asatidz
-          </div>
         </div>
 
         <form onsubmit="handleLoginSubmit(event)">
-          <div class="form-group">
-            <label for="loginUserId">ID Pengguna / NIP Asatidz</label>
-            <input class="form-control" id="loginUserId" placeholder="Contoh: ADM-PEND, ADM-BEND, atau AST-001" required="" type="text" />
-          </div>
+          
           <div class="form-group">
             <label for="loginPin">PIN Akses</label>
-            <input class="form-control" id="loginPin" placeholder="Masukkan PIN rahasia Anda" required="" type="password" />
+            <input class="form-control" id="loginPin" placeholder="Masukkan PIN Anda" autocomplete="off" inputmode="numeric" required="" type="password" />
           </div>
           <button class="btn btn-primary" id="btnLoginSubmit" style="width: 100%;" type="submit">
             Masuk sebagai Petugas Pendidikan
@@ -1048,7 +1041,7 @@
           </div>
           <div class="form-group">
             <label>PIN Login (Kosongkan jika tidak mengubah PIN lama)</label>
-            <input class="form-control" id="usrPin" placeholder="Default user baru: 112233" type="text" />
+            <input class="form-control" id="usrPin" placeholder="Hanya untuk akun admin" type="text" />
           </div>
         </div>
         <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px;">
@@ -1432,7 +1425,6 @@
 
     async function handleLoginSubmit(e) {
       e.preventDefault();
-      const userId = document.getElementById('loginUserId').value.trim().toUpperCase();
       const pin = document.getElementById('loginPin').value.trim();
       const btn = document.getElementById('btnLoginSubmit');
       btn.disabled = true;
@@ -1441,11 +1433,11 @@
         const res = await callApi({
           action: 'login',
           role: APP_STATE.selectedRole,
-          user_id: userId,
           pin: pin
         });
 
-        APP_STATE.auth = { user_id: userId, pin: pin };
+        APP_STATE.auth = { user_id: res.user.user_id, pin: pin };
+        document.getElementById('loginPin').value = '';
         APP_STATE.user = res.user;
         if (res.config) {
           APP_STATE.config = Object.assign(APP_STATE.config, res.config);
